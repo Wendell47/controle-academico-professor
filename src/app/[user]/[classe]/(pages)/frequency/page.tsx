@@ -2,6 +2,7 @@
 import { Button } from "@/app/components/button";
 import Input from "@/app/components/input";
 import { useClassStore } from "@/app/stores/useClassStores";
+import { Minus, Plus } from "lucide-react";
 
 export default function frequency() {
 	const tabelaHeaders = [
@@ -35,10 +36,15 @@ export default function frequency() {
 					>
 						<td className="py-4 ">{aluno.ra}</td>
 						<td className="py-4 ">{aluno.nome}</td>
-						<td className="py-4 [&_button]:mx-auto">
+						<td className="py-4  flex justify-center gap-2">
 							<Button
-								title="Adicionar Falta"
 								styleType="button_alert"
+								icon={<Minus/>}
+								onClick={() => addAbsence(aluno.ra)}
+							/>
+							<Button
+								styleType="button_alert"
+								icon={<Plus/>}
 								onClick={() => addAbsence(aluno.ra)}
 							/>
 						</td>
